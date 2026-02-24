@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testcase id="register_test" name="用户注册测试">
+    <!-- 步骤1: 打开登录页面 -->
+    <step action="navigate-home"
+          value="http://localhost:8080/#/login"
+          name="导航到登录页面"/>
+
+    <!-- 步骤2: 点击立即注册链接 -->
+    <step action="click"
+          locator="css=.link-register"
+          name="点击立即注册"/>
+
+    <!-- 步骤3: 输入用户名 -->
+    <step action="input"
+          locator="name=username1"
+          value="11111111111"
+          name="输入用户名"/>
+
+    <!-- 步骤4: 输入密码 -->
+    <step action="input"
+          locator="name=password1"
+          value="123456"
+          name="输入密码"/>
+
+    <!-- 步骤5: 处理验证码（算术式）-->
+    <step action="get-verify-code"
+          locator="class=verify-code"
+          verifyInputLocator="class=varify-input-code"
+          name="获取并输入验证码"/>
+
+    <!-- 步骤6: 点击注册按钮 -->
+    <step action="click"
+          locator="css=.van-button.van-button--info.van-button--normal.van-button--block.van-button--round"
+          continueOnFail="true"
+          name="点击注册按钮"/>
+
+    <!-- 步骤7: 验证注册成功 -->
+    <step action="check"
+          locator="xpath=//div[contains(text(),'正确的手机号')]"
+          expect="成功"
+          continueOnFail="true"
+          name="验证注册成功"/>
+</testcase>

@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: test-platform
+
+test:
+  newbee:
+    base-url: http://localhost
+    port: 28019
+    api-base-path: /api/v1
+    browser: "edge"
+    timeout: 30
+    headless: false
+    screenshot-path: "./screenshots"
+    report-path: "./test-reports"
+
+
+logging:
+  level:
+    com.ecommerce.test: DEBUG
+    org.openqa.selenium: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

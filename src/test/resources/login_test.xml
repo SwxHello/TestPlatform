@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<test-suite id="login-test" name="用户登录测试">
+
+    <test-case id="login-success" name="成功登录测试">
+        <step action="navigate-home" value="http://localhost:8080/#/login"
+              name="导航到登录页面"/>
+
+        <step action="input" locator="name=username" value="13800138000"
+              name="输入用户名"/>
+
+        <step action="input" locator="name=password" value="123456"
+              name="输入密码"/>
+
+        <!-- 验证码处理 -->
+        <step action="get-verify-code" locator="class=verify-code"
+              verifyInputLocator="class=varify-input-code"
+              name="获取并输入验证码"/>
+
+        <step action="click" locator="css=.van-button.van-button--info.van-button--normal.van-button--block.van-button--round"
+              name="点击登录按钮"/>
+
+
+<!--        <step action="check" locator="xpath=//div[@class='welcome']" expect="欢迎"-->
+<!--              name="验证登录成功"/>-->
+    </test-case>
+</test-suite>
